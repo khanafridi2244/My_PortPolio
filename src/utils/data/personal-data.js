@@ -14,6 +14,6 @@ export const personalData = {
   stackOverflow: "https://stackoverflow.com/users/33049599/sikandar-khan-afridi",
   leetcode: "#",
   resume:
-    "https://drive.google.com/file/d/1pDkKtGTzee4WgtGLdzIZPcGF80RObkvf/view?usp=drive_link",
+    "https://drive.google.com/file/d/1GJrDgPmVCp9zG-zwQO6SkP4nkj_6u-Is/view?usp=sharing",
 };
 
