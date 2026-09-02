@@ -17,7 +17,8 @@ all in one place.
 <img width="1920" height="628" alt="about" src="https://github.com/user-attachments/assets/12095bdc-05b6-49a4-9692-dbfdf9d954e8" />
 
 ### Experience
-![Experience section](./public/screenshots/experience.png)
+<img width="1854" height="862" alt="experience" src="https://github.com/user-attachments/assets/7cef194a-e96b-4b7a-bc7e-7f942e0fd503" />
+
 
 ### Skills
 <img width="1857" height="919" alt="skills" src="https://github.com/user-attachments/assets/56a7d56c-70b7-445e-b621-45167a8076a0" />
@@ -106,4 +107,4 @@ All your content lives in `src/utils/data/`:
 
 This project is free to use as a personal portfolio template — feel free to
 fork it and make it your own.
-<img width="1920" height="628" alt="about" src="https://github.com/user-attachments/assets/a34d5c1c-027f-4521-a30a-bd8838935b88" />
+
