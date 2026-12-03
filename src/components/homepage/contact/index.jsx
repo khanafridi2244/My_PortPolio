@@ -1,4 +1,5 @@
 import { personalData } from "@/utils/data/personal-data";
+import { track } from "@vercel/analytics";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { FaFacebook, FaStackOverflow } from "react-icons/fa";
 import {
@@ -11,8 +12,18 @@ import ContactForm from "./contact-form";
 
 function ContactSection() {
   const socialProfiles = [
-    { label: "GitHub", href: personalData.github, icon: BsGithub },
-    { label: "LinkedIn", href: personalData.linkedIn, icon: BsLinkedin },
+    {
+      label: "GitHub",
+      href: personalData.github,
+      icon: BsGithub,
+      eventName: "github_click",
+    },
+    {
+      label: "LinkedIn",
+      href: personalData.linkedIn,
+      icon: BsLinkedin,
+      eventName: "linkedin_click",
+    },
     {
       label: "Stack Overflow",
       href: personalData.stackOverflow,
@@ -45,6 +56,7 @@ function ContactSection() {
               <a
                 href={`mailto:${personalData.email}`}
                 className="contact-info-card"
+                onClick={() => track("email_click", { location: "contact" })}
               >
                 <FiMail size={18} aria-hidden="true" />
                 <div>
@@ -88,6 +100,11 @@ function ContactSection() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={
+                        item.eventName
+                          ? () => track(item.eventName, { location: "contact" })
+                          : undefined
+                      }
                     >
                       <Icon size={16} aria-hidden="true" />
                       <span>{item.label}</span>

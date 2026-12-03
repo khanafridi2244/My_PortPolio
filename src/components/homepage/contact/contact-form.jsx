@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { track } from "@vercel/analytics";
 import { toast } from "react-toastify";
 import { FiSend } from "react-icons/fi";
 import { isValidEmail } from "@/utils/check-email";
@@ -46,6 +47,7 @@ function ContactForm() {
       await emailjs.send(serviceID, templateID, templateParams, {
         publicKey,
       });
+      track("contact_form_submit");
       toast.success("Message sent successfully!");
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {

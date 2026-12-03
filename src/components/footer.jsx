@@ -1,4 +1,5 @@
 import { personalData } from "@/utils/data/personal-data";
+import { track } from "@vercel/analytics";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { FaStackOverflow } from "react-icons/fa";
 import { FiMail } from "react-icons/fi";
@@ -30,6 +31,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
+                onClick={() => track("github_click", { location: "footer" })}
               >
                 <BsGithub size={16} aria-hidden="true" />
               </a>
@@ -40,6 +42,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
+                onClick={() => track("linkedin_click", { location: "footer" })}
               >
                 <BsLinkedin size={16} aria-hidden="true" />
               </a>
@@ -58,6 +61,7 @@ function Footer() {
               <a
                 href={`mailto:${personalData.email}`}
                 aria-label="Send email"
+                onClick={() => track("email_click", { location: "footer" })}
               >
                 <FiMail size={16} aria-hidden="true" />
               </a>

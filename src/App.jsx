@@ -1,5 +1,6 @@
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/navbar";
 import HeroSection from "./components/homepage/hero-section";
 import AboutSection from "./components/homepage/about";
@@ -26,6 +27,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <Analytics />
     </>
   );
 }

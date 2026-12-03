@@ -1,4 +1,5 @@
 import { personalData } from "@/utils/data/personal-data";
+import { track } from "@vercel/analytics";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { FaFacebook, FaStackOverflow } from "react-icons/fa";
 import {
@@ -17,11 +18,13 @@ function HeroSection() {
       label: "GitHub Profile",
       href: personalData.github,
       icon: BsGithub,
+      eventName: "github_click",
     },
     {
       label: "LinkedIn Profile",
       href: personalData.linkedIn,
       icon: BsLinkedin,
+      eventName: "linkedin_click",
     },
     {
       label: "Stack Overflow",
@@ -71,6 +74,7 @@ function HeroSection() {
               href={personalData.resume}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track("resume_download", { location: "hero" })}
             >
               <span>Get Resume</span>
               <FiDownload size={15} aria-hidden="true" />
@@ -94,6 +98,11 @@ function HeroSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="profile-link-btn"
+                    onClick={
+                      item.eventName
+                        ? () => track(item.eventName, { location: "hero" })
+                        : undefined
+                    }
                   >
                     <Icon size={15} aria-hidden="true" />
                     <span>{item.label}</span>
