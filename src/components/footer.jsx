@@ -1,100 +1,81 @@
-// @flow strict
+import { personalData } from "@/utils/data/personal-data";
+import { BsGithub, BsLinkedin } from "react-icons/bs";
+import { FaStackOverflow } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
 
-import { CgGitFork } from "react-icons/cg";
-import { IoStar } from "react-icons/io5";
+const footerLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
 
 function Footer() {
   return (
-    <footer
-      className="
-        relative
-        border-t
-        border-slate-200
-        bg-white
-        text-slate-700
-        dark:border-[#353951]
-        dark:bg-[#0d1224]
-        dark:text-white
-      "
-    >
-      {/* Gradient top line */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[1px] w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
-
-      <div
-        className="
-          mx-auto
-          px-6
-          py-6
-          sm:px-12
-          lg:max-w-[70rem]
-          lg:py-10
-          xl:max-w-[76rem]
-          2xl:max-w-[92rem]
-        "
-      >
-        <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
-          {/* Copyright */}
-          <p className="text-center text-sm md:text-left">
-            © Developer Portfolio by{" "}
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.linkedin.com/in/sikandar-khan-afridi-b87a8123a/"
-              className="
-                text-[#16f2b3]
-                transition-colors
-                duration-300
-                hover:text-violet-500
-              "
-            >
-              Sikandar Afridi
-            </a>
-          </p>
-
-          {/* GitHub links */}
-          <div className="flex items-center gap-5">
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/khanafridi2244/My_PortPolio"
-              className="
-                flex
-                items-center
-                gap-2
-                text-sm
-                uppercase
-                transition-all
-                duration-300
-                hover:scale-105
-                hover:text-[#16f2b3]
-              "
-              aria-label="Star GitHub repository"
-            >
-              <IoStar size={17} />
-              <span>Star</span>
-            </a>
-
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://github.com/khanafridi2244/My_PortPolio"
-              className="
-                flex
-                items-center
-                gap-2
-                text-sm
-                uppercase
-                transition-all
-                duration-300
-                hover:scale-105
-                hover:text-[#16f2b3]
-              "
-              aria-label="Fork GitHub repository"
-            >
-              <CgGitFork size={19} />
-              <span>Fork</span>
-            </a>
+    <footer className="site-footer">
+      <div className="section-wrap">
+        <div className="footer-top">
+          <div className="footer-identity">
+            <span className="footer-wordmark">{personalData.name}</span>
+            <p>{personalData.designation}</p>
           </div>
+
+          <div className="footer-socials" aria-label="Social and contact links">
+            {personalData.github && personalData.github !== "#" && (
+              <a
+                href={personalData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+              >
+                <BsGithub size={16} aria-hidden="true" />
+              </a>
+            )}
+            {personalData.linkedIn && personalData.linkedIn !== "#" && (
+              <a
+                href={personalData.linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <BsLinkedin size={16} aria-hidden="true" />
+              </a>
+            )}
+            {personalData.stackOverflow && personalData.stackOverflow !== "#" && (
+              <a
+                href={personalData.stackOverflow}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Stack Overflow profile"
+              >
+                <FaStackOverflow size={16} aria-hidden="true" />
+              </a>
+            )}
+            {personalData.email && (
+              <a
+                href={`mailto:${personalData.email}`}
+                aria-label="Send email"
+              >
+                <FiMail size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {personalData.name}
+          </span>
+          <nav aria-label="Footer navigation">
+            {footerLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

@@ -1,26 +1,45 @@
-// @flow strict
-
 import { useEffect, useState } from "react";
-import { personalData } from "@/utils/data/personal-data";
-import ThemeToggle from "@/components/theme-toggle";
+import {
+  FiHome,
+  FiUser,
+  FiCode,
+  FiFolder,
+  FiBriefcase,
+  FiBookOpen,
+  FiMail,
+  FiMenu,
+  FiX,
+} from "react-icons/fi";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#home", icon: FiHome },
+  { label: "About", href: "#about", icon: FiUser },
+  { label: "Skills", href: "#skills", icon: FiCode },
+  { label: "Projects", href: "#projects", icon: FiFolder },
+  { label: "Experience", href: "#experience", icon: FiBriefcase },
+  { label: "Education", href: "#education", icon: FiBookOpen },
+  { label: "Contact", href: "#contact", icon: FiMail },
+];
+
+const mobilePrimaryLinks = [
+  { label: "Home", href: "#home", icon: FiHome },
+  { label: "Projects", href: "#projects", icon: FiFolder },
+  { label: "Experience", href: "#experience", icon: FiBriefcase },
+  { label: "Contact", href: "#contact", icon: FiMail },
+];
+
+const mobileMoreLinks = [
+  { label: "About", href: "#about", icon: FiUser },
+  { label: "Skills", href: "#skills", icon: FiCode },
+  { label: "Education", href: "#education", icon: FiBookOpen },
 ];
 
 function Navbar() {
-  const [activeHref, setActiveHref] = useState("#");
+  const [activeHref, setActiveHref] = useState("#home");
+  const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = navLinks
-      .map((link) => link.href)
-      .filter((href) => href !== "#");
+    const sectionIds = navLinks.map((link) => link.href);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -31,13 +50,12 @@ function Navbar() {
         });
       },
       {
-        rootMargin: "-40% 0px -55% 0px",
+        rootMargin: "-35% 0px -55% 0px",
       }
     );
 
     sectionIds.forEach((href) => {
       const element = document.querySelector(href);
-
       if (element) {
         observer.observe(element);
       }
@@ -46,160 +64,113 @@ function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const name = personalData?.name || "Your Name";
+  const desktopActiveIndex = Math.max(
+    0,
+    navLinks.findIndex((link) => link.href === activeHref)
+  );
 
-  const [firstName, ...rest] = name.split(" ");
-  const lastName = rest.join(" ");
+  const mobilePrimaryIndex = mobilePrimaryLinks.findIndex(
+    (link) => link.href === activeHref
+  );
+  const isMoreActive = mobileMoreLinks.some((link) => link.href === activeHref);
+  const mobileActiveIndex =
+    mobilePrimaryIndex >= 0 ? mobilePrimaryIndex : isMoreActive ? 4 : 0;
+
+  const handleLinkClick = (href) => {
+    setActiveHref(href);
+    setMoreOpen(false);
+  };
 
   return (
-    <nav className="fixed left-0 right-0 top-4 z-[9999] px-4">
-      <div
-        className="
-          mx-auto
-          flex
-          max-w-7xl
-          items-center
-          justify-between
-          gap-4
-          rounded-full
-          border
-          border-slate-200
-          bg-white/95
-          px-4
-          py-2.5
-          shadow-[0_0_40px_rgba(0,0,0,0.15)]
-          backdrop-blur
-          transition-all
-          duration-300
-
-          dark:border-white/10
-          dark:bg-[#0b0b10]/90
-          dark:shadow-[0_0_40px_rgba(0,0,0,0.5)]
-        "
+    <header className="site-header floating-header">
+      {/* Desktop Floating Glass Nav */}
+      <nav
+        className="glass-nav desktop-glass-nav"
+        aria-label="Main navigation"
+        style={{ "--active-index": desktopActiveIndex }}
       >
-        {/* Logo */}
-        <a
-          href="#"
-          className="flex items-center gap-2 no-underline hover:no-underline"
+        <span className="glass-active-rail" aria-hidden="true" />
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => handleLinkClick(link.href)}
+            >
+              <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+              <span>{link.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      {/* Mobile Bottom Glass Dock */}
+      <nav
+        className="glass-nav mobile-glass-nav"
+        aria-label="Mobile navigation"
+        style={{ "--active-index": mobileActiveIndex }}
+      >
+        <span className="glass-active-rail" aria-hidden="true" />
+        {mobilePrimaryLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => handleLinkClick(link.href)}
+            >
+              <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+              <span>{link.label}</span>
+            </a>
+          );
+        })}
+
+        <button
+          type="button"
+          className={moreOpen || isMoreActive ? "is-selected" : ""}
+          aria-expanded={moreOpen}
+          aria-controls="mobile-more-links"
+          aria-label="Show more navigation links"
+          onClick={() => setMoreOpen((prev) => !prev)}
         >
-          {/* Animated Logo Dot */}
-          <span className="relative flex h-8 w-8 items-center justify-center">
-            <span
-              className="
-                absolute
-                inline-flex
-                h-full
-                w-full
-                animate-ping
-                rounded-full
-                bg-cyan-400
-                opacity-30
-              "
-            />
+          {moreOpen ? (
+            <FiX size={19} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <FiMenu size={19} strokeWidth={2} aria-hidden="true" />
+          )}
+          <span>More</span>
+        </button>
+      </nav>
 
-            <span
-              className="
-                relative
-                inline-flex
-                h-3
-                w-3
-                rounded-full
-                bg-cyan-400
-                shadow-[0_0_12px_3px_rgba(34,211,238,0.8)]
-              "
-            />
-          </span>
-
-          {/* Name */}
-          <span
-            className="
-              text-lg
-              font-semibold
-              tracking-wide
-              text-slate-900
-              dark:text-white
-            "
-          >
-            {firstName}
-            {lastName && " "}
-
-            <span className="text-cyan-500 dark:text-cyan-400">
-              {lastName}
-            </span>
-
-            <span className="text-cyan-500 dark:text-cyan-400">
-              .
-            </span>
-          </span>
-        </a>
-
-        {/* Navigation Links */}
-        <ul
-          className="
-            hidden
-            items-center
-            gap-1
-            rounded-full
-            bg-slate-100
-            p-1
-            text-sm
-            transition-colors
-            duration-300
-
-            lg:flex
-            dark:bg-white/[0.03]
-          "
-        >
-          {navLinks.map((link) => {
-            const isActive = activeHref === link.href;
-
-            return (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  onClick={() => setActiveHref(link.href)}
-                  className={`
-                    block
-                    whitespace-nowrap
-                    rounded-full
-                    px-4
-                    py-2
-                    no-underline
-                    outline-none
-                    transition-all
-                    duration-300
-                    hover:no-underline
-
-                    ${
-                      isActive
-                        ? `
-                          bg-slate-200
-                          text-slate-900
-                          ring-1
-                          ring-cyan-400/40
-                          dark:bg-white/10
-                          dark:text-white
-                        `
-                        : `
-                          text-slate-600
-                          hover:text-slate-900
-                          dark:text-slate-300
-                          dark:hover:text-white
-                        `
-                    }
-                  `}
-                >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        {/* Theme Toggle */}
-        <ThemeToggle />
-      </div>
-    </nav>
+      {/* Mobile More Popover */}
+      <nav
+        className="glass-nav mobile-more-nav"
+        id="mobile-more-links"
+        aria-label="More navigation links"
+        hidden={!moreOpen}
+      >
+        {mobileMoreLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => handleLinkClick(link.href)}
+            >
+              <Icon size={17} strokeWidth={2} aria-hidden="true" />
+              <span>{link.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+    </header>
   );
 }
 

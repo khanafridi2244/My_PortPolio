@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path
+    d="M8 32C8 15.4 18.7 4 32 4C45.3 4 56 15.4 56 32V54C56 57.3 53.3 60 50 60H14C10.7 60 8 57.3 8 54V32Z"
+    fill="#e7ebe2"
+    stroke="#687d68"
+    stroke-opacity="0.28"
+    stroke-width="2"
+  />
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="38"
+    font-weight="600"
+    fill="#20262b"
+  >S</text>
+</svg>

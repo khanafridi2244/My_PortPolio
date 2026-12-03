@@ -1,6 +1,8 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
+import { FiSend } from "react-icons/fi";
+import { isValidEmail } from "@/utils/check-email";
 
 const serviceID = "service_3q3o55o";
 const templateID = "template_a4nd39h";
@@ -21,8 +23,13 @@ function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast.error("Please fill in all fields.");
+      return;
+    }
+
+    if (!isValidEmail(formData.email)) {
+      toast.error("Please enter a valid email address.");
       return;
     }
 
@@ -50,46 +57,57 @@ function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div>
-        <label className="block text-white mb-1">Your Name:</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          className="w-full rounded-md bg-[#11152c] border border-[#1f223c] text-white px-4 py-2 outline-none focus:border-violet-500"
-        />
+    <form onSubmit={handleSubmit} className="contact-form" noValidate>
+      <div className="contact-form-row">
+        <div className="contact-field">
+          <label htmlFor="contact-name">Your Name</label>
+          <input
+            id="contact-name"
+            type="text"
+            name="name"
+            //placeholder="Enter your name"
+            autoComplete="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="contact-field">
+          <label htmlFor="contact-email">Your Email</label>
+          <input
+            id="contact-email"
+            type="email"
+            name="email"
+            //placeholder="Enter your email address"
+            autoComplete="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
       </div>
 
-      <div>
-        <label className="block text-white mb-1">Your Email:</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          className="w-full rounded-md bg-[#11152c] border border-[#1f223c] text-white px-4 py-2 outline-none focus:border-violet-500"
-        />
-      </div>
-
-      <div>
-        <label className="block text-white mb-1">Your Message:</label>
+      <div className="contact-field">
+        <label htmlFor="contact-message">Your Message</label>
         <textarea
+          id="contact-message"
           name="message"
           rows={5}
+          //placeholder="Write your message here..."
           value={formData.message}
           onChange={handleChange}
-          className="w-full rounded-md bg-[#11152c] border border-[#1f223c] text-white px-4 py-2 outline-none focus:border-violet-500 resize-y"
+          required
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="rounded-full bg-gradient-to-r from-pink-500 to-violet-500 text-white font-semibold px-6 py-3 hover:opacity-90 transition-opacity disabled:opacity-50"
+        className="button button-primary contact-submit"
       >
-        {loading ? "Sending..." : "SEND MESSAGE"}
+        <span>{loading ? "Sending..." : "Send Message"}</span>
+        <FiSend size={15} aria-hidden="true" />
       </button>
     </form>
   );

@@ -1,42 +1,62 @@
-// @flow strict
-
 import { personalData } from "@/utils/data/personal-data";
 
 function AboutSection() {
+  const sentences = (personalData.description || "")
+    .split(/(?<=\.)\s+/)
+    .filter(Boolean);
+
+  const leadParagraph = sentences.slice(0, 2).join(" ");
+  const secondaryParagraph = sentences.slice(2).join(" ");
+
   return (
-    <div id="about" className="relative my-12 lg:my-16">
-      <div className="absolute top-16 -right-8 hidden flex-col items-center lg:flex">
-        <span className="w-fit rotate-90 rounded-md bg-slate-200 p-2 px-5 text-xl text-slate-900 dark:bg-[#1a1443] dark:text-white">
-          ABOUT ME
-        </span>
-
-        <span className="h-36 w-[2px] bg-slate-200 dark:bg-[#1a1443]" />
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
-        {/* About Text */}
-        <div className="order-2 lg:order-1">
-          <p className="mb-5 text-xl font-medium uppercase text-[#16f2b3]">
-            Who am I?
-          </p>
-
-          <p className="text-sm text-slate-600 dark:text-gray-200 lg:text-lg">
-            {personalData.description}
-          </p>
-        </div>
-
-        {/* Profile Image */}
-        <div className="order-1 flex justify-center lg:order-2">
+    <section className="section section-wrap about-section" id="about">
+      <div className="about-grid">
+        {/* Left: Rounded Portrait Frame */}
+        <figure className="about-photo-frame">
           <img
             src={personalData.profile}
-            width={300}
-            height={50}
-            alt="Profile"
-            className="cursor-pointer rounded-lg transition-all duration-1000 grayscale hover:scale-110 hover:grayscale-0"
+            alt={`Portrait of ${personalData.name}`}
+            loading="lazy"
+            className="about-photo"
           />
+        </figure>
+
+        {/* Right: Editorial Story */}
+        <div className="about-copy">
+          <div className="about-title">
+            <p className="eyebrow">
+              <span className="eyebrow-line" aria-hidden="true" />
+              ABOUT ME
+            </p>
+            <h2>
+              Building scalable
+              <br />
+              <em>web experiences.</em>
+            </h2>
+          </div>
+
+          <div className="about-story">
+            {leadParagraph && <p className="lead-copy">{leadParagraph}</p>}
+            {secondaryParagraph && <p>{secondaryParagraph}</p>}
+          </div>
+
+          <div className="about-meta-grid">
+            <div className="about-meta-item">
+              <span>Role</span>
+              <strong>MERN Stack Developer</strong>
+            </div>
+            <div className="about-meta-item">
+              <span>Location</span>
+              <strong>{personalData.address}</strong>
+            </div>
+            <div className="about-meta-item">
+              <span>Email</span>
+              <strong>{personalData.email}</strong>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
